@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="calculator-card">
+      <aside class="history-panel" id="historyPanel">
+        <div class="history-header">
+          <div>
+            <p class="eyebrow">Recent</p>
+            <h2>History</h2>
+          </div>
+          <button class="icon-btn" id="clearHistoryBtn" title="Clear history">🗑</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">No calculations yet</div>
+        </div>
+      </aside>
+
+      <main class="calculator-main">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Scientific Calculator</p>
+            <h1>SmartCalc</h1>
+          </div>
+          <div class="toolbar-actions">
+            <button class="pill-btn" id="angleToggle">DEG</button>
+            <button class="pill-btn" id="themeToggle">🌙 Dark</button>
+            <button class="pill-btn mobile-only" id="historyToggle">History</button>
+          </div>
+        </div>
+
+        <section class="display-wrap">
+          <div class="mini-label">Expression</div>
+          <div class="expression" id="expressionDisplay">0</div>
+          <div class="mini-label result-label">Result</div>
+          <div class="result" id="resultDisplay">0</div>
+        </section>
+
+        <section class="button-grid">
+          <button class="btn btn-control" data-action="clear">AC</button>
+          <button class="btn btn-control" data-action="backspace">DEL</button>
+          <button class="btn btn-control" data-value="(">(</button>
+          <button class="btn btn-control" data-value=")">)</button>
+          <button class="btn btn-fn" data-value="%">%</button>
+          <button class="btn btn-operator" data-value="÷">÷</button>
+
+          <button class="btn btn-fn" data-value="sin(">sin</button>
+          <button class="btn btn-fn" data-value="cos(">cos</button>
+          <button class="btn btn-fn" data-value="tan(">tan</button>
+          <button class="btn btn-fn" data-value="asin(">asin</button>
+          <button class="btn btn-fn" data-value="acos(">acos</button>
+          <button class="btn btn-fn" data-value="atan(">atan</button>
+
+          <button class="btn btn-fn" data-value="ln(">ln</button>
+          <button class="btn btn-fn" data-value="log(">log</button>
+          <button class="btn btn-fn" data-value="sqrt(">√</button>
+          <button class="btn btn-fn" data-action="square">x²</button>
+          <button class="btn btn-fn" data-value="!">x!</button>
+          <button class="btn btn-fn" data-action="reciprocal">1/x</button>
+
+          <button class="btn" data-value="7">7</button>
+          <button class="btn" data-value="8">8</button>
+          <button class="btn" data-value="9">9</button>
+          <button class="btn btn-fn" data-value="π">π</button>
+          <button class="btn btn-fn" data-value="e">e</button>
+          <button class="btn btn-operator" data-value="×">×</button>
+
+          <button class="btn" data-value="4">4</button>
+          <button class="btn" data-value="5">5</button>
+          <button class="btn" data-value="6">6</button>
+          <button class="btn btn-fn" data-value="^">xʸ</button>
+          <button class="btn btn-fn" data-value="abs(">|x|</button>
+          <button class="btn btn-operator" data-value="-">−</button>
+
+          <button class="btn" data-value="1">1</button>
+          <button class="btn" data-value="2">2</button>
+          <button class="btn" data-value="3">3</button>
+          <button class="btn btn-fn" data-action="ans">Ans</button>
+          <button class="btn btn-fn" data-action="negate">±</button>
+          <button class="btn btn-operator" data-value="+">+</button>
+
+          <button class="btn span-2" data-value="0">0</button>
+          <button class="btn" data-value=".">.</button>
+          <button class="btn btn-equals span-3" data-action="equals">=</button>
+        </section>
+
+        <p class="footer-tip">Supports keyboard input too. Press <strong>Enter</strong> for result.</p>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

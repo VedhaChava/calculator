@@ -1,0 +1,332 @@
+:root {
+  --bg: #0a0f1a;
+  --bg-accent: radial-gradient(circle at top left, rgba(110, 86, 207, 0.18), transparent 35%), radial-gradient(circle at top right, rgba(46, 213, 200, 0.12), transparent 28%), linear-gradient(135deg, #0a0f1a, #111827 55%, #0f172a);
+  --card: rgba(16, 24, 40, 0.82);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #f8fafc;
+  --muted: #9fb0c9;
+  --display: rgba(7, 12, 24, 0.8);
+  --btn: rgba(255, 255, 255, 0.06);
+  --btn-hover: rgba(255, 255, 255, 0.12);
+  --operator: linear-gradient(135deg, #7c3aed, #5b21b6);
+  --operator-hover: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  --equals: linear-gradient(135deg, #06b6d4, #2563eb);
+  --equals-hover: linear-gradient(135deg, #22d3ee, #3b82f6);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+body.light-theme {
+  --bg: #eef2ff;
+  --bg-accent: radial-gradient(circle at top left, rgba(79, 70, 229, 0.13), transparent 35%), radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 28%), linear-gradient(135deg, #eef2ff, #f8fafc 55%, #e2e8f0);
+  --card: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: #64748b;
+  --display: rgba(244, 247, 255, 0.95);
+  --btn: rgba(15, 23, 42, 0.05);
+  --btn-hover: rgba(15, 23, 42, 0.1);
+  --operator: linear-gradient(135deg, #7c3aed, #4f46e5);
+  --operator-hover: linear-gradient(135deg, #8b5cf6, #6366f1);
+  --equals: linear-gradient(135deg, #0891b2, #2563eb);
+  --equals-hover: linear-gradient(135deg, #06b6d4, #3b82f6);
+  --shadow: 0 30px 60px rgba(99, 102, 241, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg-accent);
+}
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.calculator-card {
+  width: min(1220px, 100%);
+  min-height: 720px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.history-panel,
+.calculator-main,
+.display-wrap,
+.btn {
+  border: 1px solid var(--card-border);
+}
+
+.history-panel {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 24px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.history-header,
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow,
+.mini-label {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.history-header h2,
+.topbar h1 {
+  margin: 4px 0 0;
+  font-size: 1.55rem;
+}
+
+.icon-btn,
+.pill-btn {
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--text);
+  padding: 10px 14px;
+  transition: 0.2s ease;
+}
+
+.icon-btn:hover,
+.pill-btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+}
+
+.history-list {
+  margin-top: 18px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.history-item {
+  background: var(--display);
+  border-radius: 18px;
+  padding: 14px;
+  transition: 0.2s ease;
+}
+
+.history-item:hover {
+  transform: translateY(-2px);
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.history-expression {
+  color: var(--muted);
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.history-result {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.history-empty {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--display);
+  border-radius: 18px;
+}
+
+.calculator-main {
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.display-wrap {
+  background: var(--display);
+  border-radius: 24px;
+  padding: 18px;
+}
+
+.expression,
+.result {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.expression {
+  min-height: 58px;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.result-label {
+  margin-top: 16px;
+}
+
+.result {
+  min-height: 74px;
+  font-size: clamp(2rem, 4.1vw, 3.6rem);
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.btn {
+  min-height: 68px;
+  border-radius: 20px;
+  background: var(--btn);
+  color: var(--text);
+  font-size: 1.08rem;
+  font-weight: 700;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: inset 0 -8px 20px rgba(255,255,255,0.02);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--btn-hover);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-fn,
+.btn-control {
+  color: #7dd3fc;
+}
+
+.btn-operator {
+  background: var(--operator);
+  color: white;
+}
+
+.btn-operator:hover {
+  background: var(--operator-hover);
+}
+
+.btn-equals {
+  background: var(--equals);
+  color: white;
+  font-size: 1.35rem;
+}
+
+.btn-equals:hover {
+  background: var(--equals-hover);
+}
+
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+
+.footer-tip {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.mobile-only { display: none; }
+
+@media (max-width: 980px) {
+  .calculator-card {
+    grid-template-columns: 1fr;
+  }
+
+  .history-panel {
+    display: none;
+  }
+
+  .history-panel.open {
+    display: flex;
+  }
+
+  .mobile-only { display: inline-flex; }
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .calculator-card,
+  .calculator-main,
+  .history-panel,
+  .display-wrap {
+    border-radius: 20px;
+  }
+
+  .calculator-card,
+  .calculator-main {
+    padding: 14px;
+  }
+
+  .button-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .span-3 { grid-column: span 2; }
+  .span-2 { grid-column: span 2; }
+
+  .btn {
+    min-height: 60px;
+    font-size: 1rem;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
